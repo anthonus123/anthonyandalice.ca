@@ -1,0 +1,2 @@
+# calendar files must keep their CRLF line endings (iCalendar format)
+*.ics -text
