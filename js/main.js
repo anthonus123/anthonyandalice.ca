@@ -352,16 +352,16 @@
         resetButton();
         return;
       }
-      return res.json().then(function (data) {
-        // Google Apps Script always answers 200, so errors come back in the body
-        if (data && data.status === "error") {
+      // Google Apps Script always answers 200, even with an error page. Only say
+      // thanks when the reply confirms that the sign-up is on the list.
+      return res.json().then(null, function () { return null; }).then(function (data) {
+        var status = data ? data.status : "";
+        if (status !== "ok" && status !== "duplicate") {
           msg.textContent = t("errServer");
           resetButton();
           return;
         }
-        showThanks(data && data.status === "duplicate");
-      }, function () {
-        showThanks(false); // endpoint accepted it but didn't send JSON back
+        showThanks(status === "duplicate");
       });
     }, function () {
       msg.textContent = t("errNetwork");
