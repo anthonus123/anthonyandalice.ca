@@ -297,8 +297,7 @@ html.sealed .mirror__glass img { animation-play-state: paused; }
 .envelope__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .envelope__pocket,
 .envelope__flap,
-.envelope__face,
-.envelope__face > svg:first-child {
+.envelope__face {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -319,7 +318,19 @@ html.sealed .mirror__glass img { animation-play-state: paused; }
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-.envelope__face > svg:first-child { overflow: visible; }
+/* The envelope's artwork is pre-drawn pictures rather than live SVG filters:
+   Safari draws those filters too slowly to animate them. Each picture has a
+   small margin around the envelope for its shadows. */
+.envelope__art {
+  position: absolute;
+  left: -4%;
+  top: -3%;
+  width: 108%;
+  height: 106%;
+  max-width: none;
+}
+.envelope__seal > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.envelope__art--seal { left: -6%; top: -6%; width: 112%; height: 112%; }
 .envelope__face--back { transform: rotateX(180deg); }
 .envelope__flapshadow { transition: opacity .35s ease .4s; }
 
@@ -384,6 +395,7 @@ html.sealed .mirror__glass img { animation-play-state: paused; }
 }
 
 .envelope__seal {
+  display: block;
   position: absolute;
   z-index: 2;
   left: 50%;
@@ -913,10 +925,6 @@ form { text-align: left; display: flex; flex-direction: column; gap: 22px; }
   /* the first picture stays put */
   .mirror__glass img { animation: none; }
   .mirror__glass img:first-child { opacity: 1; }
-  /* the envelope just fades away */
+  /* the envelope still opens: it only moves when the guest taps it */
   .envelope__cta { animation: none; opacity: 1; }
-  .envelope__flap, .envelope__seal { transition: none; }
-  .envelope.is-open { transform: none; transition: opacity .5s ease; }
-  .envelope.is-open .envelope__flap { transform: none; }
-  .envelope.is-open .envelope__seal { transform: translate(-50%, -50%); }
 }

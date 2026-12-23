@@ -218,9 +218,8 @@
 
     envelope.addEventListener("click", function () {
       if (envelope.classList.contains("is-open")) return;
-      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       envelope.classList.add("is-open");
-      // timers rather than transitionend: that never fires when motion is reduced
+      // one timer for the whole opening, rather than several transitionend events
       window.setTimeout(function () {
         window.scrollTo(0, 0);
         document.documentElement.classList.remove("sealed");
@@ -229,7 +228,7 @@
         startReveal();
         $(".hero .mirror").focus({ preventScroll: true });
         window.setTimeout(function () { gate.hidden = true; }, 950);
-      }, still ? 550 : 2600);
+      }, 2600);
     });
   } else {
     document.documentElement.classList.remove("sealed");

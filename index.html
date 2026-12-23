@@ -265,107 +265,35 @@
           </svg>
 
           <!-- the body of the envelope: side and bottom flaps -->
-          <svg class="envelope__pocket" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-            <!-- the pocket's edge throws a shadow on the card once the flap is up -->
-            <path class="envelope__lip" d="M0 140 L150 235 L300 140" fill="none" stroke="#3A2E2A" stroke-opacity=".28" stroke-width="5" filter="url(#envSoft)" transform="translate(0 -3)"/>
-            <g clip-path="url(#envPocketClip)">
-              <use href="#envPaper"/>
-              <rect width="300" height="400" fill="url(#envPocketTone)"/>
-              <!-- the bottom flap, a shade lighter, folded over the side flaps -->
-              <path d="M0 400 L150 262 L300 400Z" fill="#FFFFFF" fill-opacity=".16"/>
-              <path d="M0 400 L150 262 L300 400" fill="none" stroke="#7A3B45" stroke-opacity=".16" stroke-width="2.2" filter="url(#envBlur1)" transform="translate(0 1.2)"/>
-              <path d="M0 400 L150 262 L300 400" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width=".6"/>
-            </g>
-            <path d="M0 140 L150 235 L300 140" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".7"/>
-          </svg>
+          <span class="envelope__pocket" aria-hidden="true">
+            <img class="envelope__art envelope__lip" src="assets/envelope/lip.webp" alt="" decoding="sync">
+            <img class="envelope__art" src="assets/envelope/pocket.webp" alt="" decoding="sync">
+          </span>
 
           <!-- the top flap: lace-trimmed outside, a lined inside -->
           <span class="envelope__flap">
             <span class="envelope__face envelope__face--front">
-              <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <path class="envelope__flapshadow" d="M0 0 H300 V205 Q212 222 150 285 Q88 222 0 205 Z" fill="#3A2E2A" fill-opacity=".30" filter="url(#envSoft)" transform="translate(0 4)"/>
-                <g clip-path="url(#envFlapClip)">
-                  <use href="#envPaper"/>
-                  <rect width="300" height="300" fill="url(#envFlapTone)"/>
-                </g>
-                <path d="M0 205 Q88 222 150 285 Q212 222 300 205" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width=".7"/>
-                <g clip-path="url(#envBox)"><use href="#envLace"/></g>
-              </svg>
+              <img class="envelope__art envelope__flapshadow" src="assets/envelope/flap-shadow.webp" alt="" decoding="sync">
+              <img class="envelope__art" src="assets/envelope/flap-front.webp" alt="" decoding="sync">
               <span class="envelope__eyebrow" data-i18n="envEyebrow">Save the date</span>
               <span class="envelope__names">Anthony <em>&amp;</em> Alice</span>
-              <svg class="envelope__divider" aria-hidden="true" focusable="false"><use href="#divider"/></svg>
             </span>
             <span class="envelope__face envelope__face--back">
-              <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                <g clip-path="url(#envFlapBackClip)">
-                  <use href="#envPaper"/>
-                  <path transform="translate(0 400) scale(1 -1)" d="M12 0 H288 V196 Q206 214 150 270 Q94 214 12 196 Z" fill="#F3E2DD"/>
-                  <path transform="translate(0 400) scale(1 -1)" d="M12 0 H288 V196 Q206 214 150 270 Q94 214 12 196 Z" fill="url(#envLiner)"/>
-                </g>
-                <g clip-path="url(#envBox)"><use href="#envLace" transform="translate(0 400) scale(1 -1)"/></g>
-              </svg>
+              <img class="envelope__art" src="assets/envelope/flap-back.webp" alt="" decoding="sync">
             </span>
           </span>
 
           <!-- round wax seal, the A&A crest (rose wreath, doves, initials) pressed into it -->
-          <svg class="envelope__seal" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-            <defs>
-              <radialGradient id="envWax" cx=".38" cy=".34" r=".78">
-                <stop offset="0" stop-color="#FCF1EC"/>
-                <stop offset=".42" stop-color="#F1D9D2"/>
-                <stop offset=".8" stop-color="#DDB6AF"/>
-                <stop offset="1" stop-color="#C79A94"/>
-              </radialGradient>
-              <radialGradient id="envWaxSpread" cx=".5" cy=".48" r=".6">
-                <stop offset=".7" stop-color="#E9CBC4"/>
-                <stop offset="1" stop-color="#D4A9A2"/>
-              </radialGradient>
-              <radialGradient id="envWaxField" cx=".5" cy=".42" r=".65">
-                <stop offset="0" stop-color="#F3DED8"/>
-                <stop offset="1" stop-color="#E2BFB8"/>
-              </radialGradient>
-              <!-- pearly sheen: a soft bevel lit from the top left -->
-              <filter id="envWaxBevel" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/>
-                <feSpecularLighting in="b" surfaceScale="4" specularConstant=".75" specularExponent="18" lighting-color="#FFFFFF" result="s"><feDistantLight azimuth="225" elevation="48"/></feSpecularLighting>
-                <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
-                <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3=".55" k4="0"/>
-              </filter>
-              <filter id="envSealShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx=".6" dy="2.2" stdDeviation="2" flood-color="#5A2A32" flood-opacity=".38"/></filter>
-              <!-- the crest turned into wax: its own light and shade, in the wax's colours -->
-              <filter id="envWaxTone" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                <feColorMatrix type="saturate" values="0"/>
-                <feComponentTransfer>
-                  <feFuncR type="linear" slope=".26" intercept=".70"/>
-                  <feFuncG type="linear" slope=".36" intercept=".52"/>
-                  <feFuncB type="linear" slope=".37" intercept=".50"/>
-                </feComponentTransfer>
-              </filter>
-              <!-- the walls of the impression: shade at the top left, light at the bottom right -->
-              <filter id="envWaxDark" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#9C6B65" flood-opacity=".75"/><feComposite in2="SourceAlpha" operator="in"/></filter>
-              <filter id="envWaxLight" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#FFFFFF" flood-opacity=".9"/><feComposite in2="SourceAlpha" operator="in"/></filter>
-            </defs>
-            <g filter="url(#envSealShadow)">
-              <path d="M97.40 50.60 C97.32 53.33 96.84 56.11 96.18 58.74 C95.52 61.38 94.46 63.92 93.43 66.41 C92.39 68.90 91.23 71.29 89.98 73.68 C88.74 76.08 87.50 78.53 85.95 80.76 C84.39 83.00 82.67 85.28 80.63 87.11 C78.60 88.93 76.19 90.51 73.74 91.72 C71.29 92.92 68.55 93.66 65.92 94.35 C63.30 95.04 60.64 95.42 57.98 95.88 C55.33 96.34 52.71 96.83 50.00 97.11 C47.29 97.39 44.48 97.75 41.72 97.58 C38.96 97.41 36.07 97.00 33.43 96.11 C30.80 95.23 28.23 93.84 25.93 92.29 C23.63 90.74 21.55 88.77 19.62 86.81 C17.69 84.85 15.94 82.71 14.34 80.52 C12.73 78.34 11.25 76.06 10.00 73.69 C8.76 71.32 7.71 68.82 6.87 66.30 C6.03 63.77 5.48 61.16 4.98 58.54 C4.48 55.92 4.13 53.29 3.87 50.60 C3.60 47.91 3.31 45.15 3.39 42.38 C3.46 39.61 3.61 36.68 4.33 33.98 C5.05 31.28 6.19 28.53 7.69 26.17 C9.20 23.82 11.29 21.72 13.36 19.86 C15.43 17.99 17.85 16.51 20.13 15.00 C22.40 13.49 24.69 12.13 27.02 10.79 C29.35 9.45 31.64 8.03 34.11 6.94 C36.58 5.85 39.18 4.80 41.83 4.24 C44.47 3.68 47.29 3.49 50.00 3.58 C52.71 3.67 55.43 4.21 58.08 4.79 C60.72 5.36 63.30 6.15 65.86 7.02 C68.42 7.88 71.00 8.79 73.44 9.99 C75.89 11.19 78.36 12.55 80.53 14.22 C82.69 15.89 84.71 17.89 86.45 20.02 C88.18 22.14 89.62 24.56 90.93 26.97 C92.23 29.38 93.33 31.91 94.28 34.48 C95.23 37.05 96.10 39.69 96.62 42.38 C97.14 45.07 97.47 47.87 97.40 50.60Z" fill="url(#envWaxSpread)"/>
-              <g filter="url(#envWaxBevel)">
-                <path d="M90.88 50.00 C90.91 52.67 90.81 55.39 90.38 58.03 C89.96 60.68 89.28 63.35 88.33 65.88 C87.37 68.40 86.12 70.88 84.67 73.16 C83.21 75.45 81.49 77.65 79.59 79.59 C77.68 81.52 75.52 83.31 73.24 84.78 C70.96 86.24 68.43 87.44 65.90 88.38 C63.36 89.32 60.69 89.94 58.04 90.42 C55.39 90.89 52.69 91.16 50.00 91.23 C47.31 91.30 44.55 91.24 41.88 90.82 C39.21 90.40 36.47 89.73 33.97 88.71 C31.46 87.68 29.03 86.25 26.85 84.65 C24.66 83.06 22.68 81.12 20.85 79.15 C19.02 77.17 17.36 75.04 15.85 72.82 C14.35 70.59 12.93 68.26 11.82 65.81 C10.72 63.36 9.78 60.75 9.20 58.12 C8.63 55.48 8.37 52.70 8.37 50.00 C8.37 47.30 8.70 44.55 9.22 41.89 C9.74 39.23 10.50 36.57 11.51 34.06 C12.52 31.54 13.77 29.05 15.28 26.80 C16.78 24.55 18.59 22.42 20.55 20.55 C22.50 18.67 24.71 17.01 26.99 15.56 C29.26 14.11 31.70 12.85 34.19 11.83 C36.68 10.81 39.30 9.97 41.94 9.45 C44.57 8.94 47.32 8.69 50.00 8.72 C52.68 8.76 55.39 9.13 58.02 9.66 C60.66 10.19 63.25 10.96 65.79 11.89 C68.32 12.83 70.86 13.90 73.21 15.26 C75.56 16.63 77.91 18.22 79.89 20.11 C81.87 21.99 83.66 24.23 85.07 26.57 C86.49 28.90 87.52 31.53 88.37 34.11 C89.22 36.68 89.75 39.36 90.16 42.01 C90.58 44.66 90.84 47.33 90.88 50.00Z" fill="url(#envWax)"/>
-              </g>
-            </g>
-            <!-- the pressed-in field -->
-            <circle cx="50" cy="50.6" r="35.5" fill="url(#envWaxField)"/>
-            <circle cx="50" cy="50.6" r="35.5" fill="none" stroke="#B7857F" stroke-opacity=".55" stroke-width="1" transform="translate(-.45 -.55)"/>
-            <circle cx="50" cy="50.6" r="35.5" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width=".85" transform="translate(.45 .6)"/>
-            <g class="envelope__crest">
-              <g transform="translate(-.42 -.5)"><g filter="url(#envWaxDark)"><g transform="translate(50 50.6) scale(.385) translate(-100 -107)"><use href="#rosewreath" width="200" height="200"/><use href="#doves" x="45" y="140" width="110" height="55"/></g></g></g>
-              <g transform="translate(.42 .5)"><g filter="url(#envWaxLight)"><g transform="translate(50 50.6) scale(.385) translate(-100 -107)"><use href="#rosewreath" width="200" height="200"/><use href="#doves" x="45" y="140" width="110" height="55"/></g></g></g>
-              <g filter="url(#envWaxTone)"><g transform="translate(50 50.6) scale(.385) translate(-100 -107)"><use href="#rosewreath" width="200" height="200"/><use href="#doves" x="45" y="140" width="110" height="55"/></g></g>
-            </g>
+          <span class="envelope__seal" aria-hidden="true">
+            <img class="envelope__art envelope__art--seal" src="assets/envelope/seal.webp" alt="" decoding="sync">
+            <svg viewBox="0 0 100 100" focusable="false">
             <g class="envelope__mono" font-family="Great Vibes, cursive" font-size="17" text-anchor="middle">
               <text x="49.55" y="53.5" fill="#A8746E" fill-opacity=".8">A<tspan font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="11" dx=".6">&amp;</tspan><tspan dx=".6">A</tspan></text>
               <text x="50.45" y="54.35" fill="#FFFFFF" fill-opacity=".85">A<tspan font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="11" dx=".6">&amp;</tspan><tspan dx=".6">A</tspan></text>
               <text x="50" y="53.9" fill="#E6C5BE">A<tspan font-family="Cormorant Garamond, Georgia, serif" font-weight="500" font-size="11" dx=".6">&amp;</tspan><tspan dx=".6">A</tspan></text>
             </g>
-          </svg>
+            </svg>
+          </span>
 
           <span class="envelope__cta" data-i18n="envTap">Tap to open</span>
         </button>
